@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: coworkx-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: coworkx
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - coworkx_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d coworkx"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    container_name: coworkx-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/coworkx
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SECURITY_JWT_SECRET_KEY: change_me_super_secret_value
+      SECURITY_JWT_EXPIRATION_MS: "86400000"
+
+volumes:
+  coworkx_pgdata:
