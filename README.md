@@ -1,6 +1,6 @@
-# CoworKX Backend (Spring Boot)
+# CoworkX Backend (Spring Boot)
 
-Backend API for **CoworKX** coworking spaces platform.
+Backend REST API for **CoworkX**, a coworking spaces management platform.
 
 ---
 
@@ -11,6 +11,19 @@ Backend API for **CoworKX** coworking spaces platform.
 - PostgreSQL
 - Flyway
 - Swagger (springdoc-openapi)
+- Docker & Docker Compose
+
+---
+
+## ✅ Features
+- 🔐 JWT Authentication (Register / Login)
+- 👥 Role-based access (ADMIN / USER)
+- 🏢 Coworking spaces management (CRUD)
+- 🚪 Rooms management (CRUD + pagination)
+- 📅 Reservations workflow (create + status update)
+- 💳 Payments module (status tracking)
+- 🧬 Flyway migrations auto-run on startup
+- 📖 Swagger OpenAPI documentation
 
 ---
 
@@ -77,6 +90,53 @@ Once the app is running:
 
 ---
 
+## 🔥 API Quick Examples (cURL)
+
+### 1) Register
+
+```bash
+curl -X POST http://localhost:8080/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "test@example.com",
+    "password": "password123"
+  }'
+```
+
+### 2) Login
+
+```bash
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "test@example.com",
+    "password": "password123"
+  }'
+```
+
+✅ Response contains a JWT access token:
+
+```json
+{
+  "token": "JWT_TOKEN_HERE"
+}
+```
+
+### 3) Create Coworking Space (Authorized)
+
+```bash
+curl -X POST http://localhost:8080/api/spaces \
+  -H "Authorization: Bearer JWT_TOKEN_HERE" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "CoworkX Casablanca",
+    "address": "Casablanca, Morocco",
+    "description": "Modern coworking space"
+  }'
+```
+
+---
+
 ## 🔐 Environment Variables
 
 The backend uses environment variables (recommended for Docker & CI):
@@ -137,8 +197,10 @@ Make sure you provide:
 
 ---
 
-## 📄 License
+## 👨‍💻 Author
 
-MIT (update if needed)
+**Mustapha Bouseta**
+GitHub: [https://github.com/mustaphabouseta](https://github.com/mustaphabouseta)
 
-```
+
+---
